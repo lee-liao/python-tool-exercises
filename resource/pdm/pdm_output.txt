@@ -1,0 +1,1806 @@
+Database Type: Oracle
+Tables: 43
+Sequences: 0
+
+============================================================
+Table: mro_jccube_jc_access_plate
+  Name: 工卡编辑器-工卡接近盖板表
+  Comment: 工卡编辑器-工卡接近盖板表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 盖板ID
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - ap_type: VARCHAR2(20) [NULL]
+      Comment: 盖板类型
+    - ap_no: VARCHAR2(20) [NULL]
+      Comment: 盖板号
+    - ap_desc_ch: VARCHAR2(200) [NULL]
+      Comment: 盖板中文描述
+    - ap_desc_eh: VARCHAR2(200) [NULL]
+      Comment: 盖板英文描述
+    - open_mhrs: VARCHAR2(20) [NULL]
+      Comment: 拆开工时
+    - close_mhrs: VARCHAR2(20) [NULL]
+      Comment: 关合工时
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_number: VARCHAR2(50) [NULL]
+      Comment: 工卡号
+    - customer: VARCHAR2(50) [NULL]
+      Comment: 客户
+    - actype: VARCHAR2(50) [NULL]
+      Comment: 机型
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+  Primary Key: pk_mro_jccube_jc_access_plate (id)
+
+============================================================
+Table: mro_jccube_jc_and_field_rel
+  Name: 工卡编辑器-工卡与字段关系表
+  Comment: 工卡编辑器-工卡与字段关系表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 关系id
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - field_id: VARCHAR2(50) [NULL]
+      Comment: 关联字段id
+    - row_position: NUMBER [NULL]
+      Comment: 字段所在行
+    - col_position: NUMBER [NULL]
+      Comment: 字段所在列
+    - position_type: VARCHAR2(50) [NULL]
+      Comment: 字段类别（HEADER-页眉，TABLE-表头，FOOTER-页脚）
+    - fill_type: VARCHAR2(30) [NULL]
+      Comment: 回填时机（NONEED-无需回填，AUTO-自动回填，JC_EDIT-编卡时回填，JC_INS-实例化回填）
+    - row_width: VARCHAR2(20) [NULL]
+      Comment: 行宽度
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - field_value: VARCHAR2(1000) [NULL]
+      Comment: 字段值
+    - up_down: VARCHAR2(10) [NULL]
+      Comment: 上下位置 UP上  DOWN下
+    - is_rpt_field: VARCHAR2(10) [NULL]
+      Comment: 是否报表字段Y/N   Y对应位置下 N对应位置上
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - header_set: VARCHAR2(10) [NULL]
+      Comment: 页眉/页脚显示设置:ALL所有页面  HOMENONE仅首页不显示  HOME仅首页显示
+    - border: VARCHAR2(1) [NULL]
+      Comment: 页眉/页脚有无边框线:Y有/N无
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：left 居左、center 居中、right 居右
+    - font_size: VARCHAR2(10) [NULL]
+      Comment: 页眉/页脚字体大小：medium 中、small 小、large 大
+  Primary Key: pk_mro_jccube_jc_and_field_rel (id)
+
+============================================================
+Table: mro_jccube_jc_area
+  Name: 工卡编辑器-区域表
+  Comment: 工卡编辑器-区域表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - area: VARCHAR2(200) [NULL]
+      Comment: 区域
+    - description: VARCHAR2(400) [NULL]
+      Comment: 描述
+    - seq: NUMBER [NULL]
+      Comment: 排序号
+    - sta: VARCHAR2(1) [NULL]
+      Comment: 状态
+    - remark: VARCHAR2(400) [NULL]
+      Comment: 备注
+    - main_area: VARCHAR2(200) [NULL]
+      Comment: 主区域
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_area (id)
+
+============================================================
+Table: mro_jccube_jc_assistant
+  Name: 工卡编辑器-单项表
+  Comment: 工卡编辑器-单项表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - componentevent: VARCHAR2(200) [NULL]
+      Comment: 部件/事件
+    - status: VARCHAR2(1) [NULL]
+      Comment: 状态
+    - actype: VARCHAR2(100) [NULL]
+      Comment: 机型
+    - position: VARCHAR2(100) [NULL]
+      Comment: 位置
+    - code: VARCHAR2(200) [NULL]
+      Comment: 代码
+    - classification: VARCHAR2(100) [NULL]
+      Comment: 分类
+    - mhr: NUMBER [NULL]
+      Comment: 工时
+    - note: VARCHAR2(500) [NULL]
+      Comment: 备注
+    - task_remark: VARCHAR2(500) [NULL]
+      Comment: 工卡描述
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_assistant (id)
+
+============================================================
+Table: mro_jccube_jc_assistant_config
+  Name: 工卡编辑器-单项关联表
+  Comment: 工卡编辑器-单项关联表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制表主键
+    - assistant_id: VARCHAR2(50) [NULL]
+      Comment: 单项表主键
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(80) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1200) [NULL]
+      Comment: 适应性备注
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+  Primary Key: pk_mro_jccube_jc_assistant_config (id)
+
+============================================================
+Table: mro_jccube_jc_base
+  Name: 工卡编辑器-工卡基本信息表
+  Comment: 工卡编辑器-工卡基本信息表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡id
+    - jc_classt_rid: VARCHAR2(50) [NULL]
+      Comment: 工卡二级分类ID
+    - jc_number: VARCHAR2(100) [NULL]
+      Comment: 工卡号
+    - jc_rev_no: VARCHAR2(20) [NULL]
+      Comment: 工卡版本号
+    - jc_rev_date: VARCHAR2(50) [NULL]
+      Comment: 版本日期
+    - jc_owner_ch: VARCHAR2(300) [NULL]
+      Comment: 工卡所有者中文
+    - jc_owner_eh: VARCHAR2(300) [NULL]
+      Comment: 工卡所有者英文
+    - jc_source: VARCHAR2(10) [NULL]
+      Comment: 来源（xml-客供xml，pdf-客供pdf，self-自编）
+    - xml_file_name: VARCHAR2(200) [NULL]
+      Comment: 工卡XML文件名
+    - xml_file_path: VARCHAR2(500) [NULL]
+      Comment: 工卡XML存放路径
+    - pdf_file_name: VARCHAR2(200) [NULL]
+      Comment: 工卡PDF文件名
+    - pdf_file_path: VARCHAR2(500) [NULL]
+      Comment: 工卡PDF存放路径
+    - jc_status: VARCHAR2(20) [NULL]
+      Comment: 工卡状态
+    - jc_tpl_rid: VARCHAR2(50) [NULL]
+      Comment: 工卡所选模板ID
+    - remark: VARCHAR2(2000) [NULL]
+      Comment: 备注
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - jc_rev_no_g: VARCHAR2(10) [NULL]
+      Comment: GAMECO版本号
+    - jc_desc_en: VARCHAR2(400) [NULL]
+      Comment: 英文标题
+    - jc_desc_cn: VARCHAR2(300) [NULL]
+      Comment: 中文标题
+    - ac_type: VARCHAR2(20) [NULL]
+      Comment: 机型
+    - listing_time: DATE [NULL]
+      Comment: 上架时间
+    - listing_by: VARCHAR2(20) [NULL]
+      Comment: 上架人
+    - off_shelf_time: DATE [NULL]
+      Comment: 下架时间
+    - off_shelf_by: VARCHAR2(20) [NULL]
+      Comment: 下架人
+    - ar_status: VARCHAR2(20) [NULL]
+      Comment: AR工卡状态
+    - header_set: VARCHAR2(30) [NULL]
+      Comment: 页眉显示设置:ALL所有页面  HOMENONE仅首页不显示  NONE不显示
+    - process_instance_id: VARCHAR2(64) [NULL]
+      Comment: 工卡所对应的流程实例id
+    - task_type: VARCHAR2(20) [NULL]
+      Comment: NEW新工卡 UPDATE变更版本
+    - is_release: VARCHAR2(10) [NULL]
+      Comment: 工卡是否已上架：0 未上架/1已上架
+    - estimated_release_time: DATE [NULL]
+      Comment: 工卡预计上架时间
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - jcstp_status: VARCHAR2(50) [NULL]
+      Comment: 控制步骤状态（待上架；已上架；已下架）
+    - jcstp_listing_time: DATE [NULL]
+      Comment: 控制步骤上架时间
+    - jcstp_listing_by: VARCHAR2(20) [NULL]
+      Comment: 控制步骤上架人
+    - jcstp_off_shelf_time: DATE [NULL]
+      Comment: 控制步骤下架时间
+    - jcstp_off_shelf_by: VARCHAR2(20) [NULL]
+      Comment: 控制步骤下架人
+    - default_step_sign: VARCHAR2(300) [NULL]
+      Comment: 默认步骤签署要求
+    - process_definition_id: VARCHAR2(64) [NULL]
+      Comment: 工卡对应的流程定义id
+    - ssc_seq: NUMBER(22,127) [NULL]
+      Comment: 步骤层级序号配置模板序号
+    - ssc_user_code: VARCHAR2(50) [NULL]
+      Comment: 步骤层级序号配置用户工号
+    - jcstp_flag: VARCHAR2(1) [NULL]
+      Comment: 是否只编控制步骤  （Y-是；N-否）
+    - reg_req: VARCHAR2(20) [NULL]
+      Comment: 特殊要求
+    - sign_type: VARCHAR2(10) [NULL]
+      Comment: 签署类型
+  Primary Key: pk_mro_jccube_jc_base (id)
+
+============================================================
+Table: mro_jccube_jc_category
+  Name: 工卡编辑器-工卡分类表
+  Comment: 工卡编辑器-工卡分类表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡分类id
+    - cate_name: VARCHAR2(100) [NULL]
+      Comment: 工卡分类名称
+    - cate_code: VARCHAR2(100) [NULL]
+      Comment: 工卡分类编码
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 工卡分类备注
+    - parent_cate_id: VARCHAR2(50) [NULL]
+      Comment: 所属父级分类id
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+  Primary Key: pk_mro_jccube_jc_category (id)
+
+============================================================
+Table: mro_jccube_jc_category_authority
+  Name: 工卡编辑器-工卡分类授权表
+  Comment: 工卡编辑器-工卡分类授权表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - second_cate_id: VARCHAR2(50) [NULL]
+      Comment: 工卡二级分类id
+    - resource_code: VARCHAR2(50) [NULL]
+      Comment: 资源编码
+    - resource_name: VARCHAR2(50) [NULL]
+      Comment: 资源名称
+    - user_code: VARCHAR2(50) [NULL]
+      Comment: 用户工号
+    - user_name: VARCHAR2(50) [NULL]
+      Comment: 用户名称
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_category_authority (id)
+
+============================================================
+Table: mro_jccube_jc_category_bind_temp
+  Name: 工卡编辑器-工卡分类绑定工卡模版表
+  Comment: 工卡编辑器-工卡分类绑定工卡模版表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: id
+    - second_cate_id: VARCHAR2(50) [NULL]
+      Comment: 工卡二级分类id
+    - temp_id: VARCHAR2(50) [NULL]
+      Comment: 工卡模版id
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+  Primary Key: pk_mro_jccube_jc_category_bind_temp (id)
+
+============================================================
+Table: mro_jccube_jc_ci
+  Name: 工卡编辑器-ci项目表
+  Comment: 工卡编辑器-CI项目表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - item: VARCHAR2(500) [NULL]
+      Comment: 项目名称
+    - item_desc: VARCHAR2(2000) [NULL]
+      Comment: 项目描述
+    - seq: NUMBER [NULL]
+      Comment: 排序号
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_ci (id)
+
+============================================================
+Table: mro_jccube_jc_ci_config
+  Name: 工卡编辑器-ci项目关联表
+  Comment: 工卡编辑器-CI项目关联表(计划)
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - ci_id: VARCHAR2(50) [NULL]
+      Comment: CI项目表主键
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡表主键
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_ci_config (id)
+
+============================================================
+Table: mro_jccube_jc_control_step
+  Name: 工卡编辑器-控制步骤表
+  Comment: 工卡编辑器-控制步骤表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: id
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡ID
+    - jc_number: VARCHAR2(100) [NULL]
+      Comment: 工卡号
+    - step: VARCHAR2(100) [NULL]
+      Comment: 步骤
+    - stepdesc: VARCHAR2(2000) [NULL]
+      Comment: 中文描述
+    - stepdescen: VARCHAR2(2000) [NULL]
+      Comment: 英文描述
+    - schedphase: VARCHAR2(200) [NULL]
+      Comment: 阶段
+    - schedfg: VARCHAR2(100) [NULL]
+      Comment: 功能组
+    - schedlabor: NUMBER [NULL]
+      Comment: 人力
+    - schedmh: NUMBER [NULL]
+      Comment: 工时/停场时间
+    - schedzone: VARCHAR2(200) [NULL]
+      Comment: 区域
+    - schedtrade: VARCHAR2(100) [NULL]
+      Comment: 工种
+    - step_seq: NUMBER [NULL]
+      Comment: 同一工卡步骤顺序号
+    - req_level: VARCHAR2(100) [NULL]
+      Comment: 人员资格
+    - related_jc: VARCHAR2(300) [NULL]
+      Comment: 关联工卡
+    - jc_relation: VARCHAR2(100) [NULL]
+      Comment: 关联关系
+    - jc_step_no: VARCHAR2(100) [NULL]
+      Comment: 工卡步骤号
+    - startwork_day: NUMBER [NULL]
+      Comment: 第几天开始工作
+    - need_workdays: NUMBER [NULL]
+      Comment: 需要几天
+    - step_rii: VARCHAR2(1) [NULL]
+      Comment: RII(Y)/NON RII(N)/是否必检项
+    - task_dsc: VARCHAR2(300) [NULL]
+      Comment: 任务清单
+    - remark: VARCHAR2(4000) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - rii_mh_rate: NUMBER [NULL]
+      Comment: 检验工时系数
+    - sign_type: VARCHAR2(1) [NULL]
+      Comment: 签署方式（E-电签；P-纸签）
+    - sign_status: VARCHAR2(10) [NULL]
+      Comment: 签署状态（0-未签署/未完成；1-已签署/已完成）
+    - wait_time: NUMBER [NULL]
+      Comment: 等待时间
+    - status: VARCHAR2(50) [NULL]
+      Comment: 控制步骤状态（待上架；已上架；已下架）
+    - listing_time: DATE [NULL]
+      Comment: 控制步骤上架时间
+    - listing_by: VARCHAR2(20) [NULL]
+      Comment: 控制步骤上架人
+    - off_shelf_time: DATE [NULL]
+      Comment: 控制步骤下架时间
+    - off_shelf_by: VARCHAR2(20) [NULL]
+      Comment: 控制步骤下架人
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 原控制步骤id
+    - rev_no: NUMBER [NULL]
+      Comment: 版本号
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+  Primary Key: pk_mro_jccube_jc_control_step (id)
+
+============================================================
+Table: mro_jccube_jc_control_step_mat
+  Name: 工卡编辑器-控制步骤航材表
+  Comment: 工卡编辑器-控制步骤航材表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+    - part_no: VARCHAR2(200) [NULL]
+      Comment: 件号
+    - qty: VARCHAR2(20) [NULL]
+      Comment: 数量
+    - unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - part_desc_ch: VARCHAR2(2400) [NULL]
+      Comment: 中文描述/件号描述
+    - part_desc_en: VARCHAR2(2400) [NULL]
+      Comment: 英文描述
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_number: VARCHAR2(100) [NULL]
+      Comment: 工卡号
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - jc_mat_rid: VARCHAR2(50) [NULL]
+      Comment: 所属航材ID
+    - eff_exp: VARCHAR2(80) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1200) [NULL]
+      Comment: 适应性备注
+    - ar: VARCHAR2(1) [NULL]
+      Comment: 是否按需
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - standby_type_number: VARCHAR2(3000) [NULL]
+      Comment: 备选件号
+    - maintenance: VARCHAR2(1) [NULL]
+      Comment: 车间项目
+    - tool: VARCHAR2(600) [NULL]
+      Comment: TOOL
+    - admin_dept: VARCHAR2(500) [NULL]
+      Comment: 所属部门
+    - rare: VARCHAR2(1) [NULL]
+      Comment: 是否稀缺资源
+    - estimated_qty: NUMBER [NULL]
+      Comment: 建议数量
+    - max_qty: NUMBER [NULL]
+      Comment: 最大数量
+    - est_unit: VARCHAR2(200) [NULL]
+      Comment: 建议单位
+    - chapter: VARCHAR2(1000) [NULL]
+      Comment: 章节号
+    - version: VARCHAR2(200) [NULL]
+      Comment: 版本号
+    - source_of_info: VARCHAR2(500) [NULL]
+      Comment: 信息来源
+    - check_condition: VARCHAR2(500) [NULL]
+      Comment: 航材甄别
+    - replacement_rate: NUMBER [NULL]
+      Comment: 更换率
+    - remark: VARCHAR2(4000) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - implicit_mat: VARCHAR2(1) [NULL]
+      Comment: 是否隐含航材(Y/N)
+  Primary Key: pk_mro_jccube_jc_control_step_mat (id)
+
+============================================================
+Table: mro_jccube_jc_control_step_rel
+  Name: 工卡编辑器-控制步骤与工卡步骤关系表
+  Comment: 工卡编辑器-控制步骤与工卡步骤关系表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 步骤关系ID
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 工卡步骤ID
+    - step: VARCHAR2(255) [NULL]
+      Comment: 工卡步骤层级
+    - par_step: VARCHAR2(255) [NULL]
+      Comment: 所属父步骤层级
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - step_new: VARCHAR2(255) [NULL]
+      Comment: 控制步骤里的新步骤层级
+    - par_step_new: VARCHAR2(255) [NULL]
+      Comment: 控制步骤里的新所属父步骤层级
+    - remark: VARCHAR2(300) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - cust_step: VARCHAR2(32) [NULL]
+      Comment: 工卡步骤用户层级
+    - step_seq_flag: VARCHAR2(1) [NULL]
+      Comment: 是否使用步骤编号  Y 是, N 否
+  Primary Key: pk_mro_jccube_jc_control_step_rel (id)
+
+============================================================
+Table: mro_jccube_jc_control_step_rel_c
+  Name: 工卡编辑器-控制步骤关联工卡表
+  Comment: MRO_JCCUBE_JC_CONTROL_STEP_REL_CARD
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - seq_no: NUMBER(22,127) [NULL]
+      Comment: 序号
+    - rel_jc_id: VARCHAR2(50) [NULL]
+      Comment: 相关工卡ID
+    - rel_jc_number: VARCHAR2(100) [NULL]
+      Comment: 相关工卡号
+    - rel_jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 相关控制步骤ID
+    - rel_jcstp_number: VARCHAR2(100) [NULL]
+      Comment: 相关控制步骤号
+    - jc_relation: VARCHAR2(10) [NULL]
+      Comment: 关联关系  A、B、W、P
+    - task_remark: VARCHAR2(500) [NULL]
+      Comment: 任务描述
+    - assistant_flag: VARCHAR2(1) [NULL]
+      Comment: 是否单项（Y-是；N-否）
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - rel_jc_rev_no: VARCHAR2(20) [NULL]
+      Comment: 相关工卡版本号
+    - rel_jcstp_rev_no: NUMBER(22,127) [NULL]
+      Comment: 相关控制步骤版本号
+  Primary Key: pk_mro_jccube_jc_control_step_rel_c (id)
+
+============================================================
+Table: mro_jccube_jc_control_step_tool
+  Name: 工卡编辑器-控制步骤工具表
+  Comment: 工卡编辑器-控制步骤工具表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+    - part_no: VARCHAR2(60) [NULL]
+      Comment: 件号
+    - qty: VARCHAR2(20) [NULL]
+      Comment: 数量
+    - unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - part_desc_ch: VARCHAR2(1000) [NULL]
+      Comment: 中文描述/件号描述
+    - part_desc_en: VARCHAR2(1000) [NULL]
+      Comment: 英文描述
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_number: VARCHAR2(50) [NULL]
+      Comment: 工卡号
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - jc_tool_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工具ID
+    - eff_exp: VARCHAR2(100) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(4000) [NULL]
+      Comment: 适应性备注
+    - ar: VARCHAR2(1) [NULL]
+      Comment: 是否按需
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - standby_type_number: VARCHAR2(300) [NULL]
+      Comment: 备选件号
+    - maintenance: VARCHAR2(1) [NULL]
+      Comment: 车间项目
+    - tool: VARCHAR2(60) [NULL]
+      Comment: TOOL
+    - admin_dept: VARCHAR2(50) [NULL]
+      Comment: 所属部门
+    - rare: VARCHAR2(1) [NULL]
+      Comment: 是否稀缺资源
+    - estimated_qty: NUMBER [NULL]
+      Comment: 建议数量
+    - max_qty: NUMBER [NULL]
+      Comment: 最大数量
+    - est_unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - chapter: VARCHAR2(100) [NULL]
+      Comment: 章节号
+    - version: VARCHAR2(20) [NULL]
+      Comment: 版本号
+    - source_of_info: VARCHAR2(50) [NULL]
+      Comment: 信息来源
+    - check_condition: VARCHAR2(50) [NULL]
+      Comment: 航材甄别
+    - replacement_rate: NUMBER [NULL]
+      Comment: 更换率
+    - remark: VARCHAR2(4000) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_control_step_tool (id)
+
+============================================================
+Table: mro_jccube_jc_cus_mainlaor
+  Name: 工卡编辑器-主工种表
+  Comment: 工卡编辑器-主工种表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - customer: VARCHAR2(100) [NULL]
+      Comment: 客户
+    - mainlabor: VARCHAR2(100) [NULL]
+      Comment: 主工种
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 备注
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_cus_mainlaor (id)
+
+============================================================
+Table: mro_jccube_jc_description
+  Name: 工卡描述表
+  Comment: 工卡描述表
+
+  Columns:
+    - id: VARCHAR2(32) [NOT NULL]
+      Comment: 描述ID
+    - jobcard: VARCHAR2(255) [NULL]
+      Comment: 工卡号
+    - jc_rid: NUMBER(19) [NULL]
+      Comment: 工卡ID
+    - desc_en: VARCHAR2(4000) [NULL]
+      Comment: 英文描述
+    - desc_ch: VARCHAR2(4000) [NULL]
+      Comment: 中文描述
+    - desc_type: VARCHAR2(50) [NULL]
+      Comment: 描述类型   TIPS  提示，N/A REASON  N/A原因，TABLE  参考表格
+    - order_num: NUMBER(10) [NULL]
+      Comment: 排序
+    - desc_category: VARCHAR2(50) [NULL]
+      Comment: 描述类别  TIPS  提示，APPENDIX  附页
+    - eff_exp: VARCHAR2(2000) [NULL]
+      Comment: 适应性
+    - p_eff_exp: VARCHAR2(2000) [NULL]
+      Comment: 父适应性
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - step: VARCHAR2(32) [NULL]
+      Comment: 层级
+    - par_step: VARCHAR2(32) [NULL]
+      Comment: 所属父层级
+    - is_expand: VARCHAR2(1) [NULL]
+      Comment: 是否展开 0 是, 1 否
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：left 居左、center 居中、right 居右
+  Primary Key: pk_mro_jccube_jc_description (id)
+
+============================================================
+Table: mro_jccube_jc_laborcode
+  Name: 工卡编辑器-工种表
+  Comment: 工卡编辑器-工种表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - laborcode: VARCHAR2(100) [NULL]
+      Comment: 工种代码
+    - description: VARCHAR2(200) [NULL]
+      Comment: 工种描述
+    - labor_type: VARCHAR2(30) [NULL]
+      Comment: 工种类型
+    - customer: VARCHAR2(200) [NULL]
+      Comment: 客户
+    - seq: NUMBER [NULL]
+      Comment: 排列顺序
+    - sta: VARCHAR2(1) [NULL]
+      Comment: 状态
+    - shop: VARCHAR2(100) [NULL]
+      Comment: 车间
+    - flag_fgm: VARCHAR2(1) [NULL]
+      Comment: 功能组工种
+    - flag_cmh: VARCHAR2(1) [NULL]
+      Comment: 包干工种
+    - flag_shf: VARCHAR2(1) [NULL]
+      Comment: 排班工种
+    - me_trade: VARCHAR2(200) [NULL]
+      Comment: ME工种
+    - remark: VARCHAR2(400) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_laborcode (id)
+
+============================================================
+Table: mro_jccube_jc_mat
+  Name: 工卡编辑器-工卡航材表
+  Comment: 工卡编辑器-工卡航材表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 航材id
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+    - part_no: VARCHAR2(45) [NULL]
+      Comment: 件号
+    - qty: VARCHAR2(20) [NULL]
+      Comment: 数量
+    - unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - part_desc_ch: VARCHAR2(200) [NULL]
+      Comment: 中文描述
+    - part_desc_en: VARCHAR2(200) [NULL]
+      Comment: 英文描述
+    - remark: VARCHAR2(200) [NULL]
+      Comment: 备注
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - sn: VARCHAR2(100) [NULL]
+      Comment: 零件序号（Serial No.）
+    - ipc_no: VARCHAR2(100) [NULL]
+      Comment: IPC件号
+    - ref_from: VARCHAR2(100) [NULL]
+      Comment: 件号来源
+  Primary Key: pk_mro_jccube_jc_mat (id)
+
+============================================================
+Table: mro_jccube_jc_mod
+  Name: 工卡编辑器-改装能力要求表
+  Comment: 工卡编辑器-改装能力要求表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - jc_id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡ID
+    - item_type: VARCHAR2(200) [NULL]
+      Comment: 项目类型
+    - item_no: VARCHAR2(200) [NULL]
+      Comment: 项目内容
+    - remark: VARCHAR2(400) [NULL]
+      Comment: 备注
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_mod (id)
+
+============================================================
+Table: mro_jccube_jc_phase
+  Name: 工卡编辑器-阶段表
+  Comment: 工卡编辑器-阶段表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - phase: VARCHAR2(200) [NULL]
+      Comment: 阶段
+    - description: VARCHAR2(400) [NULL]
+      Comment: 描述
+    - seq: NUMBER [NULL]
+      Comment: 排序号
+    - sta: VARCHAR2(1) [NULL]
+      Comment: 状态
+    - explanation: VARCHAR2(400) [NULL]
+      Comment: 说明
+    - pp_code: VARCHAR2(200) [NULL]
+      Comment: PP代码
+    - remark: VARCHAR2(400) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_phase (id)
+
+============================================================
+Table: mro_jccube_jc_rev_changes
+  Name: 工卡编辑器-版本变更内容表
+  Comment: 工卡编辑器-版本变更内容表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: id
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡ID
+    - step: VARCHAR2(32) [NULL]
+      Comment: 所属步骤层级
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - content_type: VARCHAR2(20) [NULL]
+      Comment: 变更内容类别:jcAndFieldRel表头字段 mat航材tool工具input步骤回填sign步骤签署refCard关联工卡refFile参考文件表table步骤表格tip提示pic附图step步骤description工作内容
+    - upd_type: VARCHAR2(10) [NULL]
+      Comment: 变更类别:ADD增加 UPDATE修改 DELETE删除
+    - upd_before_json: CLOB [NULL]
+      Comment: 修改前 json对象字符串
+    - upd_before_id: VARCHAR2(50) [NULL]
+      Comment: 修改前关联ID
+    - upd_after_id: VARCHAR2(50) [NULL]
+      Comment: 修改后关联ID
+    - remark: VARCHAR2(500) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - upd_before: CLOB [NULL]
+      Comment: 修改前
+    - upd_after: CLOB [NULL]
+      Comment: 修改后
+  Primary Key: pk_mro_jccube_jc_rev_changes (id)
+
+============================================================
+Table: mro_jccube_jc_rev_lifeline
+  Name: 工卡编辑器-工卡版本生命线表
+  Comment: 工卡编辑器-工卡版本生命线表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 版本生命线id
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - lifeline_type: VARCHAR2(20) [NULL]
+      Comment: 版本生命线类型：ALL_NODE（所有节点），KEY_NODE（关键节点）
+    - task_name: VARCHAR2(100) [NULL]
+      Comment: ALL_NODE:工卡状态/KEY_NODE:流程节点名称
+    - user_code: VARCHAR2(50) [NULL]
+      Comment: 用户工号
+    - user_name: VARCHAR2(50) [NULL]
+      Comment: 用户名/不指定编卡人
+    - user_workshopname: VARCHAR2(50) [NULL]
+      Comment: 用户所属车间名称
+    - user_manager_name: VARCHAR2(50) [NULL]
+      Comment: 用户职级
+    - lifeline_time: TIMESTAMP [NULL]
+      Comment: 版本生命线时间
+    - remark: VARCHAR2(500) [NULL]
+      Comment: 备注
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - biz_type: VARCHAR2(30) [NULL]
+      Comment: 业务类型：JOB_CARD（工卡），CONTROL_STEP（控制步骤），AR_JOB_CARD（AR工卡）
+  Primary Key: pk_mro_jccube_jc_rev_lifeline (id)
+
+============================================================
+Table: mro_jccube_jc_step
+  Name: 工卡编辑器-工卡步骤表
+  Comment: 工卡编辑器-工卡步骤表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 步骤id
+    - step: VARCHAR2(32) [NULL]
+      Comment: 步骤层级
+    - par_step: VARCHAR2(32) [NULL]
+      Comment: 所属父步骤层级
+    - step_desc_ch: VARCHAR2(2000) [NULL]
+      Comment: 步骤中文内容
+    - step_desc_en: VARCHAR2(2000) [NULL]
+      Comment: 步骤英文内容
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(2000) [NULL]
+      Comment: 适应性备注
+    - applicable: VARCHAR2(1) [NULL]
+      Comment: 是否执行本步骤   0 是, 1 否
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - task_desc: VARCHAR2(500) [NULL]
+      Comment: 任务描述
+    - cust_step: VARCHAR2(32) [NULL]
+      Comment: 步骤用户层级
+    - is_expand: VARCHAR2(1) [NULL]
+      Comment: 是否展开 0 是, 1 否
+    - step_seq_flag: VARCHAR2(1) [NULL]
+      Comment: 是否使用步骤编号  Y 是, N 否
+    - xyid: VARCHAR2(50) [NULL]
+      Comment: 步骤xyid
+    - take_off_flag: VARCHAR2(1) [NULL]
+      Comment: 是否影响放行  Y 是, N 否
+  Primary Key: pk_mro_jccube_jc_step (id)
+
+============================================================
+Table: mro_jccube_jc_step_input
+  Name: 工卡编辑器-工卡步骤回填表
+  Comment: 工卡编辑器-工卡步骤回填表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 回填id
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - category: VARCHAR2(20) [NULL]
+      Comment: 类别
+    - input_content: CLOB [NULL]
+      Comment: 回填内容
+    - step_id: VARCHAR2(50 ) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - jc_stp_xml_step_long: VARCHAR2(50) [NULL]
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：left 居左、center 居中、right 居右
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+    - temp_flag: VARCHAR2(1) [NULL]
+      Comment: 模板标识  （Y-是；N-否）
+  Primary Key: pk_mro_jccube_jc_step_input (id)
+
+============================================================
+Table: mro_jccube_jc_step_pic
+  Name: 工卡编辑器-工卡和步骤附图表
+  Comment: 工卡编辑器-工卡和步骤附图表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 附图id
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - pic_desc_ch: VARCHAR2(4000) [NULL]
+      Comment: 中文名称
+    - pic_desc_en: VARCHAR2(4000) [NULL]
+      Comment: 英文名称
+    - show_height: VARCHAR2(20) [NULL]
+      Comment: 显示高度
+    - show_length: VARCHAR2(20) [NULL]
+      Comment: 显示长度
+    - pic_path: VARCHAR2(1000) [NULL]
+      Comment: 图纸文件存储路径
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_step_id: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - pic_name: VARCHAR2(255) [NULL]
+      Comment: 附图原始名称
+    - pic_ver: VARCHAR2(20) [NULL]
+      Comment: 版本号
+    - pic_type: VARCHAR2(20) [NULL]
+      Comment: 附图类型
+    - pic_page: VARCHAR2(10) [NULL]
+      Comment: 页码
+    - remark: VARCHAR2(200) [NULL]
+      Comment: 备注
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+  Primary Key: pk_mro_jccube_jc_step_pic (id)
+
+============================================================
+Table: mro_jccube_jc_step_ref_card
+  Name: 工卡编辑器-工卡与步骤关联工卡表
+  Comment: 工卡编辑器-工卡与步骤关联工卡表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 关联id
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - category: VARCHAR2(20) [NULL]
+      Comment: 关联类别
+    - ref_jc_rid: VARCHAR2(50) [NULL]
+      Comment: 关联工卡ID
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡id
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - ref_jc_number: VARCHAR2(100) [NULL]
+      Comment: 关联工卡的工卡号
+    - ref_jc_owner_ch: VARCHAR2(500) [NULL]
+      Comment: 关联工卡的工卡所有者中文
+    - ref_jc_owner_eh: VARCHAR2(500) [NULL]
+      Comment: 关联工卡的工卡所有者英文
+    - ref_jc_desc_en: VARCHAR2(500) [NULL]
+      Comment: 关联工卡的英文标题
+    - ref_jc_desc_cn: VARCHAR2(500) [NULL]
+      Comment: 关联工卡的中文标题
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+  Primary Key: pk_mro_jccube_jc_step_ref_card (id)
+
+============================================================
+Table: mro_jccube_jc_step_ref_file
+  Name: 工卡编辑器-工卡和步骤参考文件表
+  Comment: 工卡编辑器-工卡和步骤参考文件表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 关联id
+    - ref_type: VARCHAR2(20) [NULL]
+      Comment: 文件类型
+    - item_no: VARCHAR2(500) [NULL]
+      Comment: 文件号
+    - sub_no: VARCHAR2(500) [NULL]
+      Comment: 子条目号
+    - ata_chaper: VARCHAR2(1000) [NULL]
+      Comment: ATA章节号
+    - page_type: VARCHAR2(10) [NULL]
+      Comment: 页码类型
+    - start_page: VARCHAR2(10) [NULL]
+      Comment: 开始页
+    - end_page: VARCHAR2(10) [NULL]
+      Comment: 结束页
+    - version: VARCHAR2(20) [NULL]
+      Comment: 文件版本号
+    - rev_date: DATE [NULL]
+      Comment: 文件版本日期
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - item_desc: VARCHAR2(200) [NULL]
+      Comment: 文件描述
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+  Primary Key: pk_mro_jccube_jc_step_ref_file (id)
+
+============================================================
+Table: mro_jccube_jc_step_seq
+  Name: 工卡编辑器-工卡步骤序号表
+  Comment: 工卡编辑器-工卡步骤序号表
+
+  Columns:
+    - id: VARCHAR2(32) [NOT NULL]
+      Comment: ID
+    - step_seq: VARCHAR2(2000) [NULL]
+      Comment: 层级序号
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+    - seq: NUMBER(22,127) [NULL]
+      Comment: 序号
+  Primary Key: pk_mro_jccube_jc_step_seq (id)
+
+============================================================
+Table: mro_jccube_jc_step_seq_config
+  Name: 工卡编辑器-工卡步骤层级序号配置表
+  Comment: 工卡编辑器-工卡步骤层级序号配置表
+
+  Columns:
+    - id: VARCHAR2(32) [NOT NULL]
+      Comment: ID
+    - seq: NUMBER(22,127) [NULL]
+      Comment: 序号
+    - step_level: NUMBER(22,127) [NULL]
+      Comment: 步骤层级
+    - step_seq: VARCHAR2(2000) [NULL]
+      Comment: 步骤层级序号
+    - user_code: VARCHAR2(50) [NULL]
+      Comment: 用户工号
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_step_seq_config (id)
+
+============================================================
+Table: mro_jccube_jc_step_sign
+  Name: 工卡编辑器-工卡步骤签署表
+  Comment: 工卡编辑器-工卡步骤签署表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 签署id
+    - sign_name: VARCHAR2(20) [NULL]
+      Comment: 签署号
+    - sign_type: VARCHAR2(10) [NULL]
+      Comment: 签署类型
+    - mech_skill: VARCHAR2(20) [NULL]
+      Comment: 工作者工种
+    - mech_skill_level: VARCHAR2(20) [NULL]
+      Comment: 工作者技能等级
+    - insp_skill: VARCHAR2(20) [NULL]
+      Comment: 检验员工种
+    - insp_skill_level: VARCHAR2(20) [NULL]
+      Comment: 检验员技能等级
+    - step_id: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - jc_stp_xml_step_long: VARCHAR2(50) [NULL]
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：left 居左、center 居中、right 居右
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+  Primary Key: pk_mro_jccube_jc_step_sign (id)
+
+============================================================
+Table: mro_jccube_jc_step_table
+  Name: 工卡编辑器-工卡步骤表格表
+  Comment: 工卡编辑器-工卡步骤表格表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 表格id
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - tbl_desc_ch: VARCHAR2(2000) [NULL]
+      Comment: 中文名称
+    - tbl_desc_en: VARCHAR2(2000) [NULL]
+      Comment: 英文名称
+    - tbl_content: CLOB [NULL]
+      Comment: 表格内容
+    - step_id: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - jc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡ID
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+  Primary Key: pk_mro_jccube_jc_step_table (id)
+
+============================================================
+Table: mro_jccube_jc_step_tip
+  Name: 工卡编辑器-工卡步骤提示表
+  Comment: 工卡编辑器-工卡步骤提示表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 提示id
+    - step_id: VARCHAR2(32) [NULL]
+      Comment: 工卡步骤ID
+    - seq_no: NUMBER [NULL]
+      Comment: 顺序号
+    - desc_ch: VARCHAR2(2000) [NULL]
+      Comment: 中文内容
+    - desc_en: VARCHAR2(2000) [NULL]
+      Comment: 英文内容
+    - category: VARCHAR2(30) [NULL]
+      Comment: 提示类别（包括note，warning，caution等）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jcstp_rid: VARCHAR2(50) [NULL]
+      Comment: 控制步骤ID
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - jc_desc_id: VARCHAR2(50) [NULL]
+      Comment: 工卡描述ID
+    - font_color: VARCHAR2(7) [NULL]
+      Comment: 字体颜色(颜色的十六进制值，例如黑色的十六进制值#000000)
+    - step_seq_no: NUMBER [NULL]
+      Comment: 步骤内顺序号
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：UP 上  、DOWN 下
+  Primary Key: pk_mro_jccube_jc_step_tip (id)
+
+============================================================
+Table: mro_jccube_jc_task_type
+  Name: 工卡编辑器-工作类型表
+  Comment: 工卡编辑器-工作类型表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - task_type: VARCHAR2(200) [NULL]
+      Comment: 任务类型
+    - description: VARCHAR2(400) [NULL]
+      Comment: 描述
+    - remark: VARCHAR2(400) [NULL]
+      Comment: 备注
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jc_task_type (id)
+
+============================================================
+Table: mro_jccube_jc_tmep_and_field_rel
+  Name: 工卡编辑器-自建工卡模版与字段关系表
+  Comment: 工卡编辑器-自建工卡模版与字段关系表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 关系id
+    - temp_id: VARCHAR2(50) [NULL]
+      Comment: 关联模版id
+    - field_id: VARCHAR2(50) [NULL]
+      Comment: 关联字段id
+    - row_position: NUMBER(22) [NULL]
+      Comment: 字段所在行
+    - col_position: NUMBER(22) [NULL]
+      Comment: 字段所在列
+    - position_type: VARCHAR2(50) [NULL]
+      Comment: 字段类别（HEADER-页眉，TABLE-表头，FOOTER-页脚）
+    - fill_type: VARCHAR2(10) [NULL]
+      Comment: 回填时机（NONEED-无需回填，AUTO-自动回填，JC_EDIT-编卡时回填，JC_INS-实例化回填）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - row_width: VARCHAR2(20) [NULL]
+      Comment: 行宽度
+    - up_down: VARCHAR2(10) [NULL]
+      Comment: 上下位置 UP上  DOWN下
+    - is_rpt_field: VARCHAR2(10) [NULL]
+      Comment: 是否报表字段Y/N   Y对应位置下 N对应位置上
+    - header_set: VARCHAR2(10) [NULL]
+      Comment: 页眉/页脚显示设置:ALL所有页面  HOMENONE仅首页不显示  HOME仅首页显示
+    - border: VARCHAR2(1) [NULL]
+      Comment: 页眉/页脚有无边框线:Y有/N无
+    - position: VARCHAR2(10) [NULL]
+      Comment: 位置：left 居左、center 居中、right 居右
+    - font_size: VARCHAR2(10) [NULL]
+      Comment: 页眉/页脚字体大小：medium 中、small 小、large 大
+  Primary Key: pk_mro_jccube_jc_tmep_and_field_rel (id)
+
+============================================================
+Table: mro_jccube_jc_tool
+  Name: 工卡编辑器-工卡工具表
+  Comment: 工卡编辑器-工卡工具表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工具id
+    - seq_no: NUMBER [NULL]
+      Comment: 序号
+    - part_no: VARCHAR2(50) [NULL]
+      Comment: 件号
+    - qty: VARCHAR2(20) [NULL]
+      Comment: 数量
+    - unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - part_desc_ch: VARCHAR2(200) [NULL]
+      Comment: 中文描述
+    - part_desc_en: VARCHAR2(200) [NULL]
+      Comment: 英文描述
+    - remark: VARCHAR2(200) [NULL]
+      Comment: 备注
+    - jc_rid: VARCHAR2(50) [NULL]
+      Comment: 所属工卡ID
+    - jc_step_rid: VARCHAR2(50) [NULL]
+      Comment: 所属步骤ID
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - eff_exp: VARCHAR2(4000) [NULL]
+      Comment: 适应性表达式
+    - eff_remark: VARCHAR2(1000) [NULL]
+      Comment: 适应性备注
+    - original_id: VARCHAR2(50) [NULL]
+      Comment: 变更版本后原来的id
+    - sn: VARCHAR2(100) [NULL]
+      Comment: 零件序号（Serial No.）
+    - ipc_no: VARCHAR2(100) [NULL]
+      Comment: IPC件号
+    - ref_from: VARCHAR2(100) [NULL]
+      Comment: 件号来源
+  Primary Key: pk_mro_jccube_jc_tool (id)
+
+============================================================
+Table: mro_jccube_jobcard_header_field
+  Name: 工卡编辑器-工卡表头字段
+  Comment: 工卡编辑器-工卡表头字段
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡表头字段id
+    - field_name_en: VARCHAR2(50) [NULL]
+      Comment: 字段名称-英文
+    - field_name_ch: VARCHAR2(50) [NULL]
+      Comment: 字段名称-中文
+    - field_type: VARCHAR2(10) [NULL]
+      Comment: 字段数据类型（字符串String、日期date、时间datetime 数字int、浮点float图片等）
+    - remark: VARCHAR2(255) [NULL]
+      Comment: 字段说明
+    - customer: VARCHAR2(10) [NULL]
+      Comment: 字段特有使用客户（不为空默认都可以使用）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - jc_type: VARCHAR2(50) [NULL]
+      Comment: 工卡类别
+    - dept: VARCHAR2(50) [NULL]
+      Comment: 使用部门
+    - field_source: VARCHAR2(200) [NULL]
+      Comment: 源表
+    - field_name_en_alias: VARCHAR2(2000) [NULL]
+      Comment: 字段名称-英文(别名)
+    - field_name_ch_alias: VARCHAR2(2000) [NULL]
+      Comment: 字段名称-中文(别名)
+    - field_name: VARCHAR2(50) [NULL]
+      Comment: 字段名称
+    - enter_way: VARCHAR2(20) [NULL]
+      Comment: 录入方式
+    - unit: VARCHAR2(20) [NULL]
+      Comment: 单位
+    - fill_type: VARCHAR2(50) [NULL]
+      Comment: 回填时机（NONEED-无需回填，AUTO-自动回填，JC_EDIT-编卡时回填，JC_INS-实例化回填）
+    - file_url: VARCHAR2(255) [NULL]
+      Comment: 文件URL（FIELD_TYPE为image时）
+  Primary Key: pk_mro_jccube_jobcard_header_field (id)
+
+============================================================
+Table: mro_jccube_jobcard_infomation
+  Name: 工卡信息表
+  Comment: 工卡信息表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡ID
+    - jc_number: VARCHAR2(100) [NULL]
+      Comment: 工卡号
+    - jc_owner: VARCHAR2(100) [NULL]
+      Comment: 工卡所有者
+    - ac_type: VARCHAR2(20) [NULL]
+      Comment: 机型
+    - jc_type: VARCHAR2(10) [NULL]
+      Comment: 工卡类型
+    - jc_category: VARCHAR2(20) [NULL]
+      Comment: 工卡类别
+    - elec_signature: VARCHAR2(1) [NULL]
+      Comment: 是否电签 1-是 2-否
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 是否删除 0-正常 1-删除
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(50) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(50) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_jobcard_infomation (id)
+
+============================================================
+Table: mro_jccube_jobcard_template
+  Name: 工卡编辑器-工卡模版
+  Comment: 工卡编辑器-工卡模版
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 模版id
+    - temp_code: VARCHAR2(30) [NULL]
+      Comment: 模版编号
+    - temp_name: VARCHAR2(255) [NULL]
+      Comment: 模版名称
+    - temp_status: VARCHAR2(10) [NULL]
+      Comment: 模版状态（EDIT-编辑中，PUBLISHED-上架，INVALID-下架）
+    - first_cate_id: VARCHAR2(50) [NULL]
+      Comment: 所属一级分类id
+    - second_cate_id: VARCHAR2(50) [NULL]
+      Comment: 所属二级分类id
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - listing_time: DATE [NULL]
+      Comment: 上架时间
+    - listing_by: VARCHAR2(20) [NULL]
+      Comment: 上架人
+    - off_shelf_time: DATE [NULL]
+      Comment: 下架时间
+    - off_shelf_by: VARCHAR2(20) [NULL]
+      Comment: 下架人
+    - header_set: VARCHAR2(30) [NULL]
+      Comment: 页眉显示设置:ALL所有页面  HOMENONE仅首页不显示  NONE不显示
+    - jcstp_flag: VARCHAR2(1) [NULL]
+      Comment: 是否只编控制步骤  （Y-是；N-否）
+  Primary Key: pk_mro_jccube_jobcard_template (id)
+
+============================================================
+Table: mro_jccube_task_config
+  Name: 工卡任务配置表
+  Comment: 工卡任务配置表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: id
+    - employee_code: VARCHAR2(50) [NULL]
+      Comment: 员工工号
+    - task_type: VARCHAR2(50) [NULL]
+      Comment: 任务类型, receive_edit 接收编卡任务, receive_review 接收审核任务
+    - task_status: VARCHAR2(1) [NULL]
+      Comment: 任务状态, （0-正常接收, 1-暂停接收）
+    - start_time: DATE [NULL]
+      Comment: 开始时间
+    - end_time: DATE [NULL]
+      Comment: 结束时间
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+  Primary Key: pk_mro_jccube_task_config (id)
+
+============================================================
+Table: mro_jccube_template_category
+  Name: 工卡编辑器-工卡模版分类表
+  Comment: 工卡编辑器-工卡模版分类表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: 工卡模版分类id
+    - cate_name: VARCHAR2(100) [NULL]
+      Comment: 工卡模版分类名称
+    - cate_code: VARCHAR2(100) [NULL]
+      Comment: 工卡模版分类编码
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 工卡模版分类备注
+    - parent_cate_id: VARCHAR2(50) [NULL]
+      Comment: 所属父级分类id
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+  Primary Key: pk_mro_jccube_template_category (id)
+
+============================================================
+Table: mro_jccube_template_category_aut
+  Name: 工卡编辑器-工卡模版分类授权表
+  Comment: 工卡编辑器-工卡模版分类授权表
+
+  Columns:
+    - id: VARCHAR2(50) [NOT NULL]
+      Comment: ID
+    - second_cate_id: VARCHAR2(50) [NULL]
+      Comment: 工卡模版二级分类id
+    - resource_code: VARCHAR2(50) [NULL]
+      Comment: 资源编码
+    - resource_name: VARCHAR2(50) [NULL]
+      Comment: 资源名称
+    - user_code: VARCHAR2(50) [NULL]
+      Comment: 用户工号
+    - user_name: VARCHAR2(50) [NULL]
+      Comment: 用户名称
+    - remark: VARCHAR2(100) [NULL]
+      Comment: 备注
+    - is_delete: VARCHAR2(1) [NULL]
+      Comment: 作废标识（0-正常；1-作废）
+    - create_time: DATE [NULL]
+      Comment: 创建时间
+    - create_by: VARCHAR2(20) [NULL]
+      Comment: 创建人
+    - update_time: DATE [NULL]
+      Comment: 更新时间
+    - update_by: VARCHAR2(20) [NULL]
+      Comment: 更新人
+  Primary Key: pk_mro_jccube_template_category_aut (id)
+

@@ -1,0 +1,704 @@
+erDiagram
+    %% PDM Database Schema
+    %% Database Type: Oracle
+    %% Tables: 43
+
+    mro_jccube_jc_access_plate {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        ap_type VARCHAR2(20)
+        ap_no VARCHAR2(20)
+        ap_desc_ch VARCHAR2(200)
+        ap_desc_eh VARCHAR2(200)
+        open_mhrs VARCHAR2(20)
+        close_mhrs VARCHAR2(20)
+        jc_id VARCHAR2(50)
+        jc_number VARCHAR2(50)
+        customer VARCHAR2(50)
+        actype VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+    }
+
+    mro_jccube_jc_and_field_rel {
+        id VARCHAR2(50) PK
+        jc_id VARCHAR2(50)
+        field_id VARCHAR2(50)
+        row_position NUMBER
+        col_position NUMBER
+        position_type VARCHAR2(50)
+        fill_type VARCHAR2(30)
+        row_width VARCHAR2(20)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+        field_value VARCHAR2(1000)
+        up_down VARCHAR2(10)
+        is_rpt_field VARCHAR2(10)
+    }
+
+    mro_jccube_jc_area {
+        id VARCHAR2(50) PK
+        area VARCHAR2(200)
+        description VARCHAR2(400)
+        seq NUMBER
+        sta VARCHAR2(1)
+        remark VARCHAR2(400)
+        main_area VARCHAR2(200)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_assistant {
+        id VARCHAR2(50) PK
+        componentevent VARCHAR2(200)
+        status VARCHAR2(1)
+        actype VARCHAR2(100)
+        position VARCHAR2(100)
+        code VARCHAR2(200)
+        classification VARCHAR2(100)
+        mhr NUMBER
+        note VARCHAR2(500)
+        task_remark VARCHAR2(500)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_assistant_config {
+        id VARCHAR2(50) PK
+        jcstp_rid VARCHAR2(50)
+        assistant_id VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+        eff_exp VARCHAR2(80)
+        eff_remark VARCHAR2(1200)
+        seq_no NUMBER
+    }
+
+    mro_jccube_jc_base {
+        id VARCHAR2(50) PK
+        jc_classt_rid VARCHAR2(50)
+        jc_number VARCHAR2(100)
+        jc_rev_no VARCHAR2(20)
+        jc_rev_date VARCHAR2(50)
+        jc_owner_ch VARCHAR2(300)
+        jc_owner_eh VARCHAR2(300)
+        jc_source VARCHAR2(10)
+        xml_file_name VARCHAR2(200)
+        xml_file_path VARCHAR2(500)
+        pdf_file_name VARCHAR2(200)
+        pdf_file_path VARCHAR2(500)
+        jc_status VARCHAR2(20)
+        jc_tpl_rid VARCHAR2(50)
+        remark VARCHAR2(2000)
+    }
+
+    mro_jccube_jc_category {
+        id VARCHAR2(50) PK
+        cate_name VARCHAR2(100)
+        cate_code VARCHAR2(100)
+        remark VARCHAR2(100)
+        parent_cate_id VARCHAR2(50)
+        is_delete VARCHAR2(1)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+    }
+
+    ube_jc_category_authority {
+        id VARCHAR2(50) PK
+        second_cate_id VARCHAR2(50)
+        resource_code VARCHAR2(50)
+        resource_name VARCHAR2(50)
+        user_code VARCHAR2(50)
+        user_name VARCHAR2(50)
+        remark VARCHAR2(100)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    ube_jc_category_bind_temp {
+        id VARCHAR2(50) PK
+        second_cate_id VARCHAR2(50)
+        temp_id VARCHAR2(50)
+        remark VARCHAR2(100)
+        is_delete VARCHAR2(1)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+    }
+
+    mro_jccube_jc_ci {
+        id VARCHAR2(50) PK
+        item VARCHAR2(500)
+        item_desc VARCHAR2(2000)
+        seq NUMBER
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+    }
+
+    mro_jccube_jc_ci_config {
+        id VARCHAR2(50) PK
+        ci_id VARCHAR2(50)
+        jc_id VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_control_step {
+        id VARCHAR2(50) PK
+        jc_id VARCHAR2(50)
+        jc_number VARCHAR2(100)
+        step VARCHAR2(100)
+        stepdesc VARCHAR2(2000)
+        stepdescen VARCHAR2(2000)
+        schedphase VARCHAR2(200)
+        schedfg VARCHAR2(100)
+        schedlabor NUMBER
+        schedmh NUMBER
+        schedzone VARCHAR2(200)
+        schedtrade VARCHAR2(100)
+        step_seq NUMBER
+        req_level VARCHAR2(100)
+        related_jc VARCHAR2(300)
+    }
+
+    mro_jccube_jc_control_step_mat {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        part_no VARCHAR2(200)
+        qty VARCHAR2(20)
+        unit VARCHAR2(20)
+        part_desc_ch VARCHAR2(2400)
+        part_desc_en VARCHAR2(2400)
+        jc_rid VARCHAR2(50)
+        jc_number VARCHAR2(100)
+        jc_step_rid VARCHAR2(50) FK
+        jc_mat_rid VARCHAR2(50) FK
+        eff_exp VARCHAR2(80)
+        eff_remark VARCHAR2(1200)
+        ar VARCHAR2(1)
+        jcstp_rid VARCHAR2(50)
+    }
+
+    mro_jccube_jc_control_step_rel {
+        id VARCHAR2(50) PK
+        jc_rid VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        step VARCHAR2(255)
+        par_step VARCHAR2(255)
+        jcstp_rid VARCHAR2(50)
+        step_new VARCHAR2(255)
+        par_step_new VARCHAR2(255)
+        remark VARCHAR2(300)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        cust_step VARCHAR2(32)
+    }
+
+    ube_jc_control_step_rel_c {
+        id VARCHAR2(50) PK
+        jcstp_rid VARCHAR2(50)
+        seq_no NUMBER(22)
+        rel_jc_id VARCHAR2(50)
+        rel_jc_number VARCHAR2(100)
+        rel_jcstp_rid VARCHAR2(50)
+        rel_jcstp_number VARCHAR2(100)
+        jc_relation VARCHAR2(10)
+        task_remark VARCHAR2(500)
+        assistant_flag VARCHAR2(1)
+        is_delete VARCHAR2(1)
+        create_by VARCHAR2(50)
+        create_time DATE
+        update_by VARCHAR2(50)
+        update_time DATE
+    }
+
+    cube_jc_control_step_tool {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        part_no VARCHAR2(60)
+        qty VARCHAR2(20)
+        unit VARCHAR2(20)
+        part_desc_ch VARCHAR2(1000)
+        part_desc_en VARCHAR2(1000)
+        jc_rid VARCHAR2(50)
+        jc_number VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        jc_tool_rid VARCHAR2(50) FK
+        eff_exp VARCHAR2(100)
+        eff_remark VARCHAR2(4000)
+        ar VARCHAR2(1)
+        jcstp_rid VARCHAR2(50)
+    }
+
+    mro_jccube_jc_cus_mainlaor {
+        id VARCHAR2(50) PK
+        customer VARCHAR2(100)
+        mainlabor VARCHAR2(100)
+        remark VARCHAR2(100)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_description {
+        id VARCHAR2(32) PK
+        jobcard VARCHAR2(255)
+        jc_rid NUMBER(19)
+        desc_en VARCHAR2(4000)
+        desc_ch VARCHAR2(4000)
+        desc_type VARCHAR2(50)
+        order_num NUMBER(10)
+        desc_category VARCHAR2(50)
+        eff_exp VARCHAR2(2000)
+        p_eff_exp VARCHAR2(2000)
+        create_by VARCHAR2(50)
+        create_time DATE
+        update_by VARCHAR2(50)
+        update_time DATE
+        original_id VARCHAR2(50)
+    }
+
+    mro_jccube_jc_laborcode {
+        id VARCHAR2(50) PK
+        laborcode VARCHAR2(100)
+        description VARCHAR2(200)
+        labor_type VARCHAR2(30)
+        customer VARCHAR2(200)
+        seq NUMBER
+        sta VARCHAR2(1)
+        shop VARCHAR2(100)
+        flag_fgm VARCHAR2(1)
+        flag_cmh VARCHAR2(1)
+        flag_shf VARCHAR2(1)
+        me_trade VARCHAR2(200)
+        remark VARCHAR2(400)
+        is_delete VARCHAR2(1)
+        create_time DATE
+    }
+
+    mro_jccube_jc_mat {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        part_no VARCHAR2(45)
+        qty VARCHAR2(20)
+        unit VARCHAR2(20)
+        part_desc_ch VARCHAR2(200)
+        part_desc_en VARCHAR2(200)
+        remark VARCHAR2(200)
+        jc_rid VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+    }
+
+    mro_jccube_jc_mod {
+        id VARCHAR2(50) PK
+        jc_id VARCHAR2(50)
+        item_type VARCHAR2(200)
+        item_no VARCHAR2(200)
+        remark VARCHAR2(400)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_phase {
+        id VARCHAR2(50) PK
+        phase VARCHAR2(200)
+        description VARCHAR2(400)
+        seq NUMBER
+        sta VARCHAR2(1)
+        explanation VARCHAR2(400)
+        pp_code VARCHAR2(200)
+        remark VARCHAR2(400)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_rev_changes {
+        id VARCHAR2(50) PK
+        jc_id VARCHAR2(50)
+        step VARCHAR2(32)
+        seq_no NUMBER
+        content_type VARCHAR2(20)
+        upd_type VARCHAR2(10)
+        upd_before_json CLOB
+        upd_before_id VARCHAR2(50)
+        upd_after_id VARCHAR2(50)
+        remark VARCHAR2(500)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    mro_jccube_jc_rev_lifeline {
+        id VARCHAR2(50) PK
+        jc_rid VARCHAR2(50)
+        lifeline_type VARCHAR2(20)
+        task_name VARCHAR2(100)
+        user_code VARCHAR2(50)
+        user_name VARCHAR2(50)
+        user_workshopname VARCHAR2(50)
+        user_manager_name VARCHAR2(50)
+        lifeline_time TIMESTAMP
+        remark VARCHAR2(500)
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+        biz_type VARCHAR2(30)
+    }
+
+    mro_jccube_jc_step {
+        id VARCHAR2(50) PK
+        step VARCHAR2(32)
+        par_step VARCHAR2(32)
+        step_desc_ch VARCHAR2(2000)
+        step_desc_en VARCHAR2(2000)
+        jc_rid VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(2000)
+        applicable VARCHAR2(1)
+        original_id VARCHAR2(50)
+        task_desc VARCHAR2(500)
+    }
+
+    mro_jccube_jc_step_input {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        category VARCHAR2(20)
+        input_content CLOB
+        step_id VARCHAR2(50 )
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+        jc_stp_xml_step_long VARCHAR2(50)
+        original_id VARCHAR2(50)
+        position VARCHAR2(10)
+        jc_desc_id VARCHAR2(50)
+    }
+
+    mro_jccube_jc_step_pic {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        pic_desc_ch VARCHAR2(4000)
+        pic_desc_en VARCHAR2(4000)
+        show_height VARCHAR2(20)
+        show_length VARCHAR2(20)
+        pic_path VARCHAR2(1000)
+        jc_id VARCHAR2(50)
+        jc_step_id VARCHAR2(50) FK
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+    }
+
+    mro_jccube_jc_step_ref_card {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        category VARCHAR2(20)
+        ref_jc_rid VARCHAR2(50)
+        jc_rid VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+        ref_jc_number VARCHAR2(100)
+        ref_jc_owner_ch VARCHAR2(500)
+        ref_jc_owner_eh VARCHAR2(500)
+    }
+
+    mro_jccube_jc_step_ref_file {
+        id VARCHAR2(50) PK
+        ref_type VARCHAR2(20)
+        item_no VARCHAR2(500)
+        sub_no VARCHAR2(500)
+        ata_chaper VARCHAR2(1000)
+        page_type VARCHAR2(10)
+        start_page VARCHAR2(10)
+        end_page VARCHAR2(10)
+        version VARCHAR2(20)
+        rev_date DATE
+        jc_rid VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+    }
+
+    mro_jccube_jc_step_seq {
+        id VARCHAR2(32) PK
+        step_seq VARCHAR2(2000)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+        seq NUMBER(22)
+    }
+
+    mro_jccube_jc_step_seq_config {
+        id VARCHAR2(32) PK
+        seq NUMBER(22)
+        step_level NUMBER(22)
+        step_seq VARCHAR2(2000)
+        user_code VARCHAR2(50)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+    }
+
+    mro_jccube_jc_step_sign {
+        id VARCHAR2(50) PK
+        sign_name VARCHAR2(20)
+        sign_type VARCHAR2(10)
+        mech_skill VARCHAR2(20)
+        mech_skill_level VARCHAR2(20)
+        insp_skill VARCHAR2(20)
+        insp_skill_level VARCHAR2(20)
+        step_id VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+        jc_stp_xml_step_long VARCHAR2(50)
+    }
+
+    mro_jccube_jc_step_table {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        tbl_desc_ch VARCHAR2(2000)
+        tbl_desc_en VARCHAR2(2000)
+        tbl_content CLOB
+        step_id VARCHAR2(50)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+        jc_id VARCHAR2(50)
+        original_id VARCHAR2(50)
+        jc_desc_id VARCHAR2(50)
+    }
+
+    mro_jccube_jc_step_tip {
+        id VARCHAR2(50) PK
+        step_id VARCHAR2(32)
+        seq_no NUMBER
+        desc_ch VARCHAR2(2000)
+        desc_en VARCHAR2(2000)
+        category VARCHAR2(30)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+        eff_remark VARCHAR2(1000)
+        jc_rid VARCHAR2(50)
+        jcstp_rid VARCHAR2(50)
+        original_id VARCHAR2(50)
+    }
+
+    mro_jccube_jc_task_type {
+        id VARCHAR2(50) PK
+        task_type VARCHAR2(200)
+        description VARCHAR2(400)
+        remark VARCHAR2(400)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    ube_jc_tmep_and_field_rel {
+        id VARCHAR2(50) PK
+        temp_id VARCHAR2(50)
+        field_id VARCHAR2(50)
+        row_position NUMBER(22)
+        col_position NUMBER(22)
+        position_type VARCHAR2(50)
+        fill_type VARCHAR2(10)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+        row_width VARCHAR2(20)
+        up_down VARCHAR2(10)
+        is_rpt_field VARCHAR2(10)
+        header_set VARCHAR2(10)
+    }
+
+    mro_jccube_jc_tool {
+        id VARCHAR2(50) PK
+        seq_no NUMBER
+        part_no VARCHAR2(50)
+        qty VARCHAR2(20)
+        unit VARCHAR2(20)
+        part_desc_ch VARCHAR2(200)
+        part_desc_en VARCHAR2(200)
+        remark VARCHAR2(200)
+        jc_rid VARCHAR2(50)
+        jc_step_rid VARCHAR2(50) FK
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+        eff_exp VARCHAR2(4000)
+    }
+
+    cube_jobcard_header_field {
+        id VARCHAR2(50) PK
+        field_name_en VARCHAR2(50)
+        field_name_ch VARCHAR2(50)
+        field_type VARCHAR2(10)
+        remark VARCHAR2(255)
+        customer VARCHAR2(10)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+        jc_type VARCHAR2(50)
+        dept VARCHAR2(50)
+        field_source VARCHAR2(200)
+        field_name_en_alias VARCHAR2(2000)
+        field_name_ch_alias VARCHAR2(2000)
+    }
+
+    mro_jccube_jobcard_infomation {
+        id VARCHAR2(50) PK
+        jc_number VARCHAR2(100)
+        jc_owner VARCHAR2(100)
+        ac_type VARCHAR2(20)
+        jc_type VARCHAR2(10)
+        jc_category VARCHAR2(20)
+        elec_signature VARCHAR2(1)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(50)
+        update_time DATE
+        update_by VARCHAR2(50)
+    }
+
+    mro_jccube_jobcard_template {
+        id VARCHAR2(50) PK
+        temp_code VARCHAR2(30)
+        temp_name VARCHAR2(255)
+        temp_status VARCHAR2(10)
+        first_cate_id VARCHAR2(50)
+        second_cate_id VARCHAR2(50)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+        listing_time DATE
+        listing_by VARCHAR2(20)
+        off_shelf_time DATE
+        off_shelf_by VARCHAR2(20)
+        header_set VARCHAR2(30)
+    }
+
+    mro_jccube_task_config {
+        id VARCHAR2(50) PK
+        employee_code VARCHAR2(50)
+        task_type VARCHAR2(50)
+        task_status VARCHAR2(1)
+        start_time DATE
+        end_time DATE
+        remark VARCHAR2(100)
+        is_delete VARCHAR2(1)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+    }
+
+    mro_jccube_template_category {
+        id VARCHAR2(50) PK
+        cate_name VARCHAR2(100)
+        cate_code VARCHAR2(100)
+        remark VARCHAR2(100)
+        parent_cate_id VARCHAR2(50)
+        is_delete VARCHAR2(1)
+        create_by VARCHAR2(20)
+        create_time DATE
+        update_by VARCHAR2(20)
+        update_time DATE
+    }
+
+    ube_template_category_aut {
+        id VARCHAR2(50) PK
+        second_cate_id VARCHAR2(50)
+        resource_code VARCHAR2(50)
+        resource_name VARCHAR2(50)
+        user_code VARCHAR2(50)
+        user_name VARCHAR2(50)
+        remark VARCHAR2(100)
+        is_delete VARCHAR2(1)
+        create_time DATE
+        create_by VARCHAR2(20)
+        update_time DATE
+        update_by VARCHAR2(20)
+    }
+
+    %% Inferred relationships from column naming
+    mro_jccube_jc_control_step_mat ||--|{ mro_jccube_jc_step : jc_step_rid
+    mro_jccube_jc_control_step_mat ||--|{ mro_jccube_jc_mat : jc_mat_rid
+    mro_jccube_jc_control_step_rel ||--|{ mro_jccube_jc_step : jc_step_rid
+    cube_jc_control_step_tool ||--|{ mro_jccube_jc_step : jc_step_rid
+    cube_jc_control_step_tool ||--|{ mro_jccube_jc_tool : jc_tool_rid
+    mro_jccube_jc_mat ||--|{ mro_jccube_jc_step : jc_step_rid
+    mro_jccube_jc_step_pic ||--|{ mro_jccube_jc_step : jc_step_id
+    mro_jccube_jc_step_ref_card ||--|{ mro_jccube_jc_step : jc_step_rid
+    mro_jccube_jc_step_ref_file ||--|{ mro_jccube_jc_step : jc_step_rid
+    mro_jccube_jc_tool ||--|{ mro_jccube_jc_step : jc_step_rid
